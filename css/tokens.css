@@ -1,0 +1,62 @@
+/* Design tokens: the ONLY place colours, spacing, radii, shadows and type sizes are defined.
+   Change the look of the whole app here. Charts read --c1..--c6, --accent and friends too.
+   Palette rule: one accent for interaction + selection, neutral greys for structure,
+   green/red ONLY for good/bad. Never use colour as decoration. */
+:root {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --card-2: #f8f9fc;
+  --ink: #0f1729;
+  --muted: #576177;
+  --line: #e4e7ee;
+  --line-strong: #cfd5e1;
+  --accent: #4f46e5;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-line: rgba(79, 70, 229, 0.35);
+  --side: #ffffff;
+  --side-ink: #1c2537;
+  --mark: #ffe08a;
+  --ok: #157f3b;
+  --ok-soft: rgba(21, 127, 59, 0.1);
+  --bad: #b42318;
+  --bad-soft: rgba(180, 35, 24, 0.09);
+  --other: #b6bfce; /* the "Other" bucket in ranked charts */
+  --c1: #4f46e5; --c2: #0d9488; --c3: #d97706; --c4: #e11d48; --c5: #7c3aed; --c6: #64748b;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --sh-1: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --sh-2: 0 16px 40px rgba(16, 24, 40, 0.18);
+  --fs-sm: 0.8125rem; --fs-md: 0.9375rem; --fs-lg: 1.0625rem; --fs-xl: 1.625rem;
+  --font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --row-pad: 0.6rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+/* Dark: surfaces get LIGHTER as they rise (bg < card < popover), borders stay quiet. */
+[data-theme="dark"] {
+  --bg: #0b0f17;
+  --card: #121826;
+  --card-2: #161e2f;
+  --ink: #e8ecf4;
+  --muted: #9aa5ba;
+  --line: #232c3e;
+  --line-strong: #323e55;
+  --accent: #8b93fb;
+  --accent-ink: #0b0f17;
+  --accent-soft: rgba(139, 147, 251, 0.14);
+  --accent-line: rgba(139, 147, 251, 0.45);
+  --side: #0e1421;
+  --side-ink: #dbe3f0;
+  --mark: #6b5a12;
+  --ok: #4cc67e;
+  --ok-soft: rgba(76, 198, 126, 0.14);
+  --bad: #ff8a80;
+  --bad-soft: rgba(255, 138, 128, 0.14);
+  --other: #3b465c;
+  --c1: #8b93fb; --c2: #2dd4bf; --c3: #fbbf24; --c4: #fb7185; --c5: #a78bfa; --c6: #94a3b8;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sh-2: 0 16px 40px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+[data-density="compact"] { --row-pad: 0.22rem; }

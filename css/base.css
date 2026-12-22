@@ -1,0 +1,54 @@
+/* Reset + typography + form controls. No layout, no components. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: var(--fs-md) / 1.5 var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, select, textarea, td, .sel, dd { -webkit-user-select: text; user-select: text; }
+h1 { font-size: var(--fs-xl); font-weight: 650; margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
+h2 { font-size: var(--fs-lg); font-weight: 620; margin: 0 0 var(--s3); letter-spacing: -0.01em; }
+p { margin: 0 0 var(--s3); }
+button, select, input { font: inherit; color: var(--ink); }
+button, select {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+}
+button:hover:not(:disabled), select:hover:not(:disabled) { background: var(--card-2); border-color: var(--accent-line); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+input[type="text"], input[type="search"] {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 0.4rem 0.6rem;
+  min-width: 0;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+input[type="text"]:focus, input[type="search"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input[type="checkbox"] { accent-color: var(--accent); width: 1rem; height: 1rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+kbd {
+  font: 600 0.7rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.14rem 0.38rem;
+  background: var(--card-2);
+  color: var(--muted);
+}
+mark { background: var(--mark); color: inherit; border-radius: 3px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

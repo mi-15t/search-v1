@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Search</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>JavaScript is required.</noscript>
+    <!-- 1. Third-party libraries: exact versions + SRI hashes (see docs/ARCHITECTURE.md to upgrade) -->
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"
+      src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"
+      src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"
+    ></script>
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-iPOMe3E8jVgp/PepuDy7lJvw7L/QP97X5POfi+X1EVyDVQi8Kuv/MooNVB5OFXVN"
+      src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"
+    ></script>
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"
+      src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+    ></script>
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR"
+      src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"
+    ></script>
+    <!-- 2. Application modules. ORDER MATTERS: lower layers first (config, core, services, state, hooks, components, features, app). -->
+    <script src="js/namespace.js"></script>
+    <script src="js/config/constants.js"></script>
+    <script src="js/core/text.js"></script>
+    <script src="js/services/storage.js"></script>
+    <script src="js/core/parse-sheet.js"></script>
+    <script src="js/core/settings-reconcile.js"></script>
+    <script src="js/core/column-config.js"></script>
+    <script src="js/core/aggregate.js"></script>
+    <script src="js/core/filter-engine.js"></script>
+    <script src="js/core/export-xlsx.js"></script>
+    <script src="js/services/clipboard.js"></script>
+    <script src="js/services/fullscreen.js"></script>
+    <script src="js/services/excel-loader.js"></script>
+    <script src="js/services/security.js"></script>
+    <script src="js/state/reducer.js"></script>
+    <script src="js/state/store.js"></script>
+    <script src="js/hooks/useTheme.js"></script>
+    <script src="js/hooks/useKiosk.js"></script>
+    <script src="js/hooks/useAutoRotate.js"></script>
+    <script src="js/hooks/useShortcuts.js"></script>
+    <script src="js/hooks/useDataset.js"></script>
+    <script src="js/components/Icon.js"></script>
+    <script src="js/components/Highlight.js"></script>
+    <script src="js/components/Chart.js"></script>
+    <script src="js/components/Kpi.js"></script>
+    <script src="js/components/Pager.js"></script>
+    <script src="js/components/EmptyState.js"></script>
+    <script src="js/components/Toast.js"></script>
+    <script src="js/components/Modal.js"></script>
+    <script src="js/components/Menu.js"></script>
+    <script src="js/components/DebouncedInput.js"></script>
+    <script src="js/features/data-view/ValueFilter.js"></script>
+    <script src="js/features/data-view/FilterChips.js"></script>
+    <script src="js/features/data-view/RowDrawer.js"></script>
+    <script src="js/features/data-view/DataView.js"></script>
+    <script src="js/features/analyze/Analyze.js"></script>
+    <script src="js/app/Shell.js"></script>
+    <script src="js/app/App.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
