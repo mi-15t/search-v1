@@ -11,20 +11,8 @@
   const F = P.features;
   const PAGE_IDS = PAGES.map((p) => p.id);
 
-
-  function Help({ onClose }) {
-    const rows = [
-      ["/", "Search (opens Data View)"],
-      ["1 – 2", "Data View · Analyze"],
-      ["j / k", "Next / previous record while a record is open"],
-      ["?", "This help"],
-      ["Esc", "Close dialog or drawer"],
-    ];
-    return h`<${Modal} title="Keyboard shortcuts" onClose=${onClose}><dl className="fields">${rows.map((r) => h`<div key=${r[0]}><dt><kbd>${r[0]}</kbd></dt><dd>${r[1]}</dd></div>`)}</dl><//>`;
-  }
-
   function Main() {
-    const { state, dispatch, ci, list, } = useStore();
+    const { state, dispatch, ci, list } = useStore();
     const { data, file, sheet, err, busy, page, cfg, an, view, ui, msg } = state;
     const fileIn = useRef();
     const [over, setOver] = useState(false);
@@ -34,12 +22,7 @@
     P.hooks.useTheme(ui);
     const [kiosk, toggleKiosk] = P.hooks.useKiosk(dispatch);
     P.hooks.useAutoRotate(kiosk && rotate, LIMITS.kioskSeconds, ["data", "analyze"], dispatch);
-    P.hooks.useShortcuts({
-      enabled: !!data && !help,
-      pages: PAGE_IDS,
-      dispatch,
-      onHelp: () => setHelp(true),
-    });
+
     const { onFile, changeSheet } = P.hooks.useDataset(state, dispatch);
 
     const setView = (patch) => dispatch({ type: "view", patch });
